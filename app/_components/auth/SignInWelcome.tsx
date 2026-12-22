@@ -17,7 +17,7 @@ export const SignInWelcome = () => (
           <Button className="bg-[#99F6E4] text-[#042F2E] font-semibold rounded-xl p-6 text-[16px] cursor-pointer hover:bg-teal-300 transition-colors">Sign in</Button>
         </SignInButton>
         <SignUpButton>
-          <button className="">Sign Up</button>
+          <Button className="text-[#99F6E4] text-[16px] p-6 cursor-pointer hover:text-[#CCFBF1] transition-colors duration-200 ease-in-out">Create account</Button>
         </SignUpButton>
       </div>
     </section>
