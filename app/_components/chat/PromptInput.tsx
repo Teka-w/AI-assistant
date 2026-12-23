@@ -1,16 +1,26 @@
 "use client";
 
 import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import { Image as ImageIcon, MessageSquare } from "lucide-react";
+import { ArrowUp, Image as ImageIcon, MessageSquare } from "lucide-react";
 
 type PromptInputProps = {
   mode: "chat" | "image";
+  onSend: (text: string) => void;
+  disabled?: boolean;
 };
 
-export const PromptInput = ({ mode }: PromptInputProps) => {
+export const PromptInput = ({ mode, onSend, disabled }: PromptInputProps) => {
   const [prompt, setPrompt] = useState("");
   const ModeIcon = mode === "image" ? ImageIcon : MessageSquare;
+
+  const submit = () => {
+    const text = prompt.trim();
+    if (!text || disabled) return;
+    onSend(text);
+    setPrompt("");
+  };
 
   return (
     <div className="mx-auto w-full max-w-3xl">
@@ -25,10 +35,21 @@ export const PromptInput = ({ mode }: PromptInputProps) => {
           value={prompt}
           maxLength={8000}
           onChange={(event) => setPrompt(event.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault();
+              submit();
+            }
+          }}
         />
-        <div className="flex items-center gap-2 px-1 pt-2 text-xs text-zinc-400">
-          <ModeIcon className="shrink-0 text-teal-300" size={16} />
-          <span>{mode === "image" ? "Image generation" : "Chat"} is unavailable. Drafts stay on this page.</span>
+        <div className="flex items-center justify-between gap-2 px-1 pt-2 text-xs text-zinc-400">
+          <span className="flex items-center gap-2">
+            <ModeIcon className="shrink-0 text-teal-300" size={16} />
+            AI Assistant · Enter to send, Shift + Enter for a new line
+          </span>
+          <Button size="sm" onClick={submit} disabled={disabled || !prompt.trim()} className="bg-sidebar-ring text-[#042F2E] rounded-xl">
+            <ArrowUp size={16} /> Send
+          </Button>
         </div>
       </div>
     </div>
