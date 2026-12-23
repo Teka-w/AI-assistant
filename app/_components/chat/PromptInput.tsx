@@ -7,7 +7,7 @@ import { ArrowUp, Image as ImageIcon, MessageSquare } from "lucide-react";
 
 type PromptInputProps = {
   mode: "chat" | "image";
-  onSend: (text: string) => void;
+  onSend?: (text: string) => void;
   disabled?: boolean;
 };
 
@@ -18,7 +18,7 @@ export const PromptInput = ({ mode, onSend, disabled }: PromptInputProps) => {
   const submit = () => {
     const text = prompt.trim();
     if (!text || disabled) return;
-    onSend(text);
+    onSend?.(text);
     setPrompt("");
   };
 
