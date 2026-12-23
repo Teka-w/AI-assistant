@@ -7,9 +7,7 @@ export const Welcome = ({ children }: PropsWithChildren) => (
       <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-zinc-50 sm:text-6xl">
         A good place to <span className="text-teal-300">start.</span>
       </h1>
-      <p className="mt-4 max-w-xl leading-7 text-zinc-400">
-        Write down an idea or question. Chat is currently unavailable, and drafts clear when you leave this page.
-      </p>
+      <p className="mt-4 max-w-xl leading-7 text-zinc-400">Ask a question, work through an idea, or get help with a task. Chats aren’t saved and clear when you refresh.</p>
 
       <div className="mt-8">{children}</div>
     </div>
