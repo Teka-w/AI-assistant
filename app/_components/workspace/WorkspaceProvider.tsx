@@ -1,8 +1,10 @@
 "use client";
-
+import { useChat } from "@ai-sdk/react";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useState, type PropsWithChildren } from "react";
 import { generateAssistantImage } from "@/app/actions";
+import { chatTransport } from "@/lib/server-chat-transport";
+import { getChatTurns } from "@/lib/chat-messages";
 
 const WorkspaceContext = createContext<Workspace | null>(null);
 
@@ -17,6 +19,13 @@ export const WorkspaceProvider = ({ children }: PropsWithChildren) => {
 
   const [image, setImage] = useState<GenerateImage | null>(null);
   const [isGeneratingImage, setIsGeneratingImage] = useState(false);
+
+  const { messages, sendMessage, status } = useChat({ transport: chatTransport });
+
+  const isChatBusy = status === "submitted" || status === "streaming";
+  const pending = isImagePage ? isGeneratingImage : isChatBusy;
+
+  const turns = getChatTurns(messages);
 
   const send = async (rawPrompt: string): Promise<boolean> => {
     const prompt = rawPrompt.trim();
@@ -34,12 +43,13 @@ export const WorkspaceProvider = ({ children }: PropsWithChildren) => {
       }
     }
 
-    return false;
+    await sendMessage({ text: prompt });
+    return true;
   };
 
   const workspace: Workspace = {
-    turns: [],
-    pending: isGeneratingImage,
+    turns,
+    pending,
     image,
     send,
   };
