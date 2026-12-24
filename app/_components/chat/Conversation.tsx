@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { Message } from "@/types";
-import { Orbit } from "lucide-react";
+import { LoaderCircle, Orbit } from "lucide-react";
 
 const AssistantRow = ({ children }: { children: React.ReactNode }) => (
   <div className="flex max-w-[85%] gap-4">
@@ -28,10 +28,7 @@ export const Conversation = ({ messages, loading }: { messages: Message[]; loadi
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
         {messages.map((m) =>
           m.role === "user" ? (
-            <div
-              key={m.id}
-              className="ml-auto max-w-[80%] whitespace-pre-wrap rounded-2xl bg-[#17302d] px-4 py-3 text-zinc-100"
-            >
+            <div key={m.id} className="ml-auto max-w-[80%] whitespace-pre-wrap rounded-2xl bg-[#17302d] px-4 py-3 text-zinc-100">
               {m.content}
             </div>
           ) : (
@@ -43,7 +40,10 @@ export const Conversation = ({ messages, loading }: { messages: Message[]; loadi
 
         {loading && (
           <AssistantRow>
-            <p className="text-sm text-zinc-500">Thinking…</p>
+            <div className="flex gap-3">
+              <LoaderCircle size={18} className="animate-spin text-teal-300" />
+              <p className="text-sm text-zinc-500">Thinking…</p>
+            </div>
           </AssistantRow>
         )}
 

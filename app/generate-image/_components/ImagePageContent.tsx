@@ -1,7 +1,7 @@
 "use client";
 
 import type { PropsWithChildren } from "react";
-import { Download, Image as ImageIcon } from "lucide-react";
+import { Download, Image as ImageIcon, LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useWorkspaceContext } from "@/app/_components/workspace/WorkspaceProvider";
 
@@ -24,7 +24,10 @@ export const ImagePageContent = ({ children }: PropsWithChildren) => {
           <h2 className="text-lg font-semibold">Current image</h2>
           <div className="grid min-h-80 place-items-center rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:min-h-[28rem]">
             {pending ? (
-              <p className="text-zinc-400">Creating your image…</p>
+              <div className="flex flex-col items-center gap-3 text-zinc-400">
+                <LoaderCircle className="animate-spin text-teal-300"/>
+                <p className="text-sm">Creating your image…</p>
+              </div>
             ) : image ? (
               <figure className="w-full space-y-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}

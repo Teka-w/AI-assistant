@@ -3,7 +3,7 @@
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import { ArrowUp, Image as ImageIcon, MessageSquare } from "lucide-react";
+import { ArrowUp, LoaderCircle, Image as ImageIcon, MessageSquare } from "lucide-react";
 import { useWorkspaceContext } from "../workspace/WorkspaceProvider";
 
 type PromptInputProps = {
@@ -37,7 +37,7 @@ export const PromptInput = ({ mode, onSend, disabled }: PromptInputProps) => {
         <Textarea
           id={`${mode}-draft`}
           className="min-h-20 max-h-48 resize-none border-0 bg-transparent px-2 py-2 text-zinc-100 shadow-none placeholder:text-zinc-500 focus-visible:ring-0"
-          placeholder={mode === "image" ? "Describe an image…" : "Write a draft…"}
+          placeholder={mode === "image" ? "Describe an image…" : "Ask anything…"}
           value={prompt}
           maxLength={8000}
           onChange={(event) => setPrompt(event.target.value)}
@@ -54,7 +54,7 @@ export const PromptInput = ({ mode, onSend, disabled }: PromptInputProps) => {
             {Modename} · Enter to send, Shift + Enter for a new line
           </span>
           <Button size="sm" onClick={submit} disabled={disabled || !prompt.trim()} className="bg-sidebar-ring text-[#042F2E] rounded-xl">
-            <ArrowUp size={16} /> Send
+            {isDisabled ? <LoaderCircle size={16} className="animate-spin" /> : <ArrowUp size={16} />} Send
           </Button>
         </div>
       </div>
