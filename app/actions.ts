@@ -7,7 +7,7 @@ export const streamChat = async ({ messages }: { messages: UIMessage[] }) => {};
 
 export const generateAssistantImage = async (prompt: string) => {
   const result = await generateImage({
-    model: openai.image("gpt-image-2.5-flare"), 
+    model: openai.image("gpt-image-2.6-flare"), 
     prompt,
     size: "1024x1024",
     maxRetries: 0,

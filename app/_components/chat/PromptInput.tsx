@@ -4,6 +4,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { ArrowUp, Image as ImageIcon, MessageSquare } from "lucide-react";
+import { useWorkspaceContext } from "../workspace/WorkspaceProvider";
 
 type PromptInputProps = {
   mode: "chat" | "image";
@@ -12,13 +13,18 @@ type PromptInputProps = {
 };
 
 export const PromptInput = ({ mode, onSend, disabled }: PromptInputProps) => {
+  const workspace = useWorkspaceContext();
   const [prompt, setPrompt] = useState("");
   const ModeIcon = mode === "image" ? ImageIcon : MessageSquare;
+  const Modename = mode === "image" ? "Image Generation" : "AI Assistant";
+
+  const handleSend = onSend ?? workspace.send;
+  const isDisabled = disabled ?? workspace.pending;
 
   const submit = () => {
     const text = prompt.trim();
-    if (!text || disabled) return;
-    onSend?.(text);
+    if (!text || isDisabled) return;
+    handleSend(text);
     setPrompt("");
   };
 
@@ -45,7 +51,7 @@ export const PromptInput = ({ mode, onSend, disabled }: PromptInputProps) => {
         <div className="flex items-center justify-between gap-2 px-1 pt-2 text-xs text-zinc-400">
           <span className="flex items-center gap-2">
             <ModeIcon className="shrink-0 text-teal-300" size={16} />
-            AI Assistant · Enter to send, Shift + Enter for a new line
+            {Modename} · Enter to send, Shift + Enter for a new line
           </span>
           <Button size="sm" onClick={submit} disabled={disabled || !prompt.trim()} className="bg-sidebar-ring text-[#042F2E] rounded-xl">
             <ArrowUp size={16} /> Send
